@@ -1,0 +1,309 @@
+<!-- <!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನೋಂದಣಿ – AgriShare</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #a5d8ff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .register-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(10px);
+            padding: 40px 35px;
+            border-radius: 22px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1b4332;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-weight: 500;
+            color: #2d6a4f;
+            margin-bottom: 25px;
+        }
+
+        .desc {
+            color: #3b594a;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #2d6a4f;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ced4da;
+            font-size: 15px;
+            background: #ffffff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            padding: 15px;
+            font-size: 17px;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: #1b4332;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div style="font-size: 40px;">✨</div>
+
+        <div class="title">AgriShare ಖಾತೆ ರಚಿಸಿ</div>
+
+        <div class="subtitle">ಹೊಸ ಬಳಕೆದಾರ ನೋಂದಣಿ</div>
+
+        <p class="desc">
+            ರೈತ ಅಥವಾ ಯಂತ್ರ ಮಾಲೀಕರಾಗಿ ನೋಂದಣಿ ಮಾಡಿ ಮತ್ತು ಟ್ರ್ಯಾಕ್ಟರ್‌, ಹಾರ್ವೆಸ್ಟರ್‌ ಮೊದಲಾದ ಕೃಷಿ ಯಂತ್ರಗಳನ್ನು ಸುಲಭವಾಗಿ ಹಂಚಿಕೊಳ್ಳಲು AgriShare ನಿಮಗಾಗಿ ಇದೆ.
+        </p>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label>ಹೆಸರು *</label>
+                <input id="name" type="text" required placeholder="ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು">
+
+            </div>
+
+            <div class="form-group">
+                <label>ಇಮೇಲ್ *</label>
+                <input id="email" type="email" required placeholder="you@example.com">
+
+            </div>
+
+            <div class="form-group">
+                <label>ಫೋನ್ ಸಂಖ್ಯೆ *</label>
+                <input id="phone" type="text" required placeholder="10 ಅಂಕಿ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ">
+
+            </div>
+
+            <div class="form-group">
+                <label>ಪಾಸ್‌ವರ್ಡ್ *</label>
+                <input id="password" type="password" required placeholder="ಕನಿಷ್ಟ 6 ಅಕ್ಷರಗಳು">
+
+            </div>
+
+            <div class="form-group">
+                <label>ಪಾತ್ರ ಆಯ್ಕೆ *</label>
+                <select id="role" required>
+
+                    <option value="">ಯಾರಾಗಿ ಬಳಸಲು ಬಯಸುತ್ತೀರಿ?</option>
+                    <option value="Farmer">👨‍🌾 ರೈತ</option>
+                    <option value="Owner">🚜 ಯಂತ್ರ ಮಾಲೀಕ</option>
+                </select>
+            </div>
+
+            <button class="btn-submit">✨ ಖಾತೆ ರಚಿಸಿ</button>
+        </form>
+
+        <p class="footer-text">
+            ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? <a href="login.html">ಲಾಗಿನ್ ಮಾಡಿ</a>
+        </p>
+
+    </div>
+<script>
+  const form = document.getElementById("registerForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, password, role }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message || "ನೋಂದಣಿ ವಿಫಲವಾಯಿತು");
+        return;
+      }
+
+      // save token
+     // save token (VERY IMPORTANT)
+localStorage.setItem("token", data.token.replace("Bearer ", ""));
+localStorage.setItem("role", data.user.role);
+localStorage.setItem("name", data.user.name);
+localStorage.setItem("email", data.user.email);
+localStorage.setItem("phone", data.user.phone);
+
+
+
+      // redirect based on role
+      if (data.user.role === "Owner") {
+        window.location.href = "dashboard_o.html";
+      } else {
+        window.location.href = "dashboard_f.html";
+      }
+
+    } catch (error) {
+      console.error(error);
+      alert("ಸರ್ವರ್ ಸಮಸ್ಯೆ! ದಯವಿಟ್ಟು ಕೆಲವು ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
+    }
+  });
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ನೋಂದಣಿ – AgriShare</title>
+
+    <link rel="stylesheet" href="css/register.css" />
+</head>
+
+<body>
+
+    <div class="register-bg"></div>
+
+    <div class="register-container">
+
+        <div class="register-card">
+            <div class="register-logo">📝</div>
+
+            <h1 class="title">ಹೊಸ ಖಾತೆ ರಚಿಸಿ</h1>
+            <p class="subtitle">AgriShare ಸೇವೆಗಳು ಬಳಸಲು ನೋಂದಣಿ ಮಾಡಿ</p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label>ಪೂರ್ಣ ಹೆಸರು *</label>
+                    <input id="name" type="text" required placeholder="Your full name" />
+                </div>
+
+                <div class="form-group">
+                    <label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *</label>
+                    <input id="phone" type="text" required placeholder="9876543210" />
+                </div>
+
+                <div class="form-group">
+                    <label>ಇಮೇಲ್ *</label>
+                    <input id="email" type="email" required placeholder="you@example.com" />
+                </div>
+
+                <div class="form-group">
+                    <label>ಪಾಸ್ವರ್ಡ್ *</label>
+                    <input id="password" type="password" required placeholder="******" />
+                </div>
+
+                <div class="form-group">
+                    <label>ಪಾತ್ರ (Farmer / Owner)</label>
+                    <select id="role" required>
+                        <option value="Farmer">Farmer</option>
+                        <option value="Owner">Owner</option>
+                    </select>
+                </div>
+
+                <button class="btn-register">ನೋಂದಣಿ ಮಾಡಿ</button>
+            </form>
+
+            <p class="login-text">
+                ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? <a href="login.html">ಲಾಗಿನ್ ಮಾಡಿ</a>
+            </p>
+        </div>
+
+    </div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    try {
+        const res = await fetch("http://localhost:5000/api/auth/register", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({ name, phone, email, password, role })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.message || "Registration failed");
+            return;
+        }
+
+        alert("Registration successful! Please login.");
+        window.location.href = "login.html";
+
+    } catch (err) {
+        console.error(err);
+        alert("Server error");
+    }
+});
+</script>
+
+</body>
+</html>

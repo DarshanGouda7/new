@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಯಂತ್ರ ಬುಕ್ ಮಾಡಿ – AgriShare</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #a5d8ff);
+            font-family: system-ui, sans-serif;
+            display: flex;
+            height: 100vh;
+        }
+
+        .container {
+            width: 480px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            color: #1b4332;
+            margin-bottom: 20px;
+        }
+
+        .label {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #2d6a4f;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            background: #1b4332;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="title">📅 ಯಂತ್ರ ಬುಕ್ ಮಾಡಿ</div>
+
+        <div class="label">ಯಂತ್ರದ ಪ್ರಕಾರ</div>
+        <input id="machineType" disabled>
+
+        <div class="label">ವಿವರಣೆ</div>
+        <input id="machineDesc" disabled>
+
+        <div class="label">ರೇಂಟ್ ದರ (₹ / ದಿನ)</div>
+        <input id="machinePrice" disabled>
+
+        <div class="label">ಮಾಲೀಕನ ಹೆಸರು</div>
+        <input id="ownerName" disabled>
+
+        <div class="label">ಮಾಲೀಕನ ಫೋನ್</div>
+        <input id="ownerPhone" disabled>
+
+        <div class="label">ಲಭ್ಯತೆ</div>
+        <input id="machineAvail" disabled>
+
+        <div class="label">ಬುಕ್ಕಿಂಗ್ ದಿನಾಂಕ *</div>
+        <input type="date" id="bookingDate" required>
+
+        <button class="btn" onclick="bookMachine()">✔ ಬುಕ್ ಮಾಡಿ</button>
+    </div>
+
+    <script>
+        const machineId = localStorage.getItem("selectedMachine");
+        const token = localStorage.getItem("token");
+
+        if (!machineId) {
+            alert("ಯಾವ ಯಂತ್ರವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ.");
+            window.location.href = "available_machines.html";
+        }
+
+        if (!token) {
+            alert("ದಯವಿಟ್ಟು ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ.");
+            window.location.href = "login.html";
+        }
+
+        // Load selected machine details
+        async function loadMachine() {
+            try {
+                const res = await fetch(`http://localhost:5000/api/machines/${machineId}`);
+                const m = await res.json();
+
+                document.getElementById("machineType").value = m.type;
+                document.getElementById("machineDesc").value = m.description;
+                document.getElementById("machinePrice").value = "₹ " + m.price;
+                document.getElementById("ownerName").value = m.ownerName;
+                document.getElementById("ownerPhone").value = m.ownerPhone;
+                document.getElementById("machineAvail").value = m.availability;
+
+            } catch (error) {
+                console.error(error);
+                alert("ಯಂತ್ರದ ಮಾಹಿತಿ ಲೋಡ್ ಮಾಡಲು ಸಮಸ್ಯೆ.");
+            }
+        }
+
+        loadMachine();
+
+        // Book machine
+        async function bookMachine() {
+            const date = document.getElementById("bookingDate").value;
+
+            if (!date) {
+                alert("ದಯವಿಟ್ಟು ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ.");
+                return;
+            }
+
+            try {
+                const res = await fetch("http://localhost:5000/api/bookings", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                        machineId: machineId,
+                        date: date
+                    })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    alert(data.message || "ಬುಕ್ಕಿಂಗ್ ವಿಫಲವಾಗಿದೆ");
+                    return;
+                }
+
+                alert("ಯಂತ್ರ ಯಶಸ್ವಿಯಾಗಿ ಬುಕ್ ಮಾಡಲಾಗಿದೆ ✔");
+                window.location.href = "booking_status.html";
+
+            } catch (error) {
+                console.error(error);
+                alert("ಸರ್ವರ್ ಸಮಸ್ಯೆ! ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
+            }
+        }
+    </script>
+
+</body>
+</html>

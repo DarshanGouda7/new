@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಲಭ್ಯವಿರುವ ಯಂತ್ರಗಳು – AgriShare (Preview)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{background:linear-gradient(135deg,#c8f7dc,#b7e4c7,#a5d8ff);min-height:100vh;display:flex;}
+.dashboard-wrapper{display:flex;width:100%;height:100vh;}
+.sidebar{width:260px;background:rgba(27,67,50,0.92);backdrop-filter:blur(14px);padding:28px;display:flex;flex-direction:column;box-shadow:6px 0 22px rgba(0,0,0,0.25);}        
+.sidebar-header{display:flex;align-items:center;margin-bottom:40px;}
+.logo-circle{width:62px;height:62px;background:#2d6a4f;color:white;display:flex;justify-content:center;align-items:center;font-size:32px;border-radius:50%;}
+.brand{font-size:22px;font-weight:700;color:white;margin-left:12px;}
+.brand-sub{font-size:14px;color:#d1fae5;margin-left:12px;}
+.menu-item{padding:14px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.10);color:white;border-radius:12px;margin-bottom:12px;text-decoration:none;font-size:15px;transition:0.35s;}
+.menu-item:hover{background:rgba(255,255,255,0.25);transform:translateX(8px);box-shadow:0 6px 18px rgba(0,0,0,0.25);}        
+.menu-item.active{background:rgba(255,255,255,0.35);box-shadow:0 4px 12px rgba(0,0,0,0.22);}        
+.logout-btn{margin-top:auto;padding:12px;background:#d00000;border:none;color:white;border-radius:12px;font-size:16px;cursor:pointer;transition:0.35s;}
+.logout-btn:hover{background:#a30000;transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,0.28);}        
+.main{flex:1;padding:40px;overflow-y:auto;animation:fadeIn 1s ease;}        
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}        
+.top-bar .title{font-size:32px;font-weight:800;color:#1b4332;}        
+.subtitle{color:#2d6a4f;margin-top:6px;}        
+.machine-list{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}        
+.machine-card{background:rgba(255,255,255,0.95);padding:22px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.15);transition:0.35s;}        
+.machine-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 12px 26px rgba(0,0,0,0.28);}        
+.machine-type{font-size:20px;font-weight:700;color:#2d6a4f;margin-bottom:10px;}        
+.machine-info{font-size:14px;margin-bottom:6px;color:#1b4332;}        
+.btn-book{margin-top:10px;width:100%;padding:10px;background:#2d6a4f;color:white;border:none;border-radius:10px;font-size:15px;cursor:pointer;transition:0.35s;}        
+.btn-book:hover{background:#1b4332;transform:translateY(-3px);}        
+</style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+<aside class="sidebar">
+    <div class="sidebar-header"><div class="logo-circle">🚜</div><div><div class="brand">AgriShare</div><div class="brand-sub">Farmer</div></div></div>
+    <nav class="menu">
+        <a href="#" class="menu-item">🏠 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+        <a class="menu-item active">🚜 ಲಭ್ಯವಿರುವ ಯಂತ್ರಗಳು</a>
+        <a href="#" class="menu-item">📅 ನನ್ನ ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+        <a href="#" class="menu-item">👤 ಪ್ರೊಫೈಲ್</a>
+    </nav>
+    <button class="logout-btn">🚪 ಲಾಗ್‌ಔಟ್</button>
+</aside>
+<main class="main">
+<header class="top-bar">
+    <h1 class="title">🚜 ಲಭ್ಯವಿರುವ ಯಂತ್ರಗಳು</h1>
+    <p class="subtitle">ಪ್ರಸ್ತುತ ಬಾಡಿಗೆಗೆ ಲಭ್ಯವಿರುವ ಎಲ್ಲಾ ಯಂತ್ರಗಳ ಪಟ್ಟಿ.</p>
+</header>
+<section class="machine-list">
+   
+</section>
+</main>
+</div>
+</body>
+</html>

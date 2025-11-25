@@ -1,0 +1,335 @@
+/* ===== Global layout ===== */
+/** {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #a5d8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Centered card */
+/*.app-shell {
+    max-width: 420px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    padding: 28px 24px 24px;
+    backdrop-filter: blur(8px);
+}
+
+/* Header */
+/*.app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.app-logo-icon {
+    font-size: 32px;
+}
+
+.app-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1b4332;
+}
+
+.app-subtitle {
+    font-size: 13px;
+    color: #52796f;
+    margin-bottom: 18px;
+}
+
+/* Small pill at top */
+/*.app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: #e9f5db;
+    color: #2d6a4f;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+/*.btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button,
+a.btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 10px 18px;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2d6a4f, #40916c);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(45, 106, 79, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(45, 106, 79, 0.4);
+}
+
+.btn-secondary {
+    background: #f1faee;
+    color: #1d3557;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-1px);
+}
+
+/* Divider text */
+/*.divider-text {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 14px;
+}
+
+/* ===== Forms (login / register) ===== */
+/*.form-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1b4332;
+    margin-bottom: 6px;
+}
+
+.form-caption {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+label {
+    font-size: 13px;
+    color: #344e41;
+}
+
+input,
+select {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    font-size: 13px;
+    outline: none;
+    transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    background: #f8f9fa;
+}
+
+input:focus,
+select:focus {
+    border-color: #40916c;
+    box-shadow: 0 0 0 2px rgba(64, 145, 108, 0.15);
+    background: #ffffff;
+}
+
+.form-extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    margin-top: 4px;
+    color: #6c757d;
+}
+
+.link {
+    color: #2d6a4f;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Submit button full width */
+/*.btn-full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Small footer text */
+/*.app-footer {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #808080;
+    text-align: center;
+}
+
+/* Mobile tweaks */
+/*@media (max-width: 480px) {
+    .app-shell {
+        padding: 22px 18px 18px;
+        border-radius: 16px;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+
+    button,
+    a.btn {
+        width: 100%;
+    }
+}
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans Kannada", sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #222;
+}
+
+/* ============================
+   HERO SECTION (Modern + minimal)
+   ============================ */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Image */
+.hero-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(6px) brightness(0.75);
+    transform: scale(1.1);
+}
+
+/* Soft dark overlay for clarity */
+.hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 20, 20, 0.35);
+}
+
+/* Content */
+.hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 5;
+    max-width: 700px;
+    padding: 0 20px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.hero-content h2 {
+    font-size: 22px;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: #2d6a4f;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #245b43;
+}
+
+.btn-secondary {
+    background: white;
+    color: #2d6a4f;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid #2d6a4f;
+    transition: 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #eef9f2;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 36px;
+    }
+    .hero-content h2 {
+        font-size: 18px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+}

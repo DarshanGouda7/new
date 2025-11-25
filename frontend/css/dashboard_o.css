@@ -1,0 +1,222 @@
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans Kannada", system-ui, sans-serif;
+}
+
+/* BACKGROUND – GRADIENT WAVES */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #84d8ff, #c0ffef, #ffd2e8);
+    background-size: 300% 300%;
+    animation: bgMove 15s ease infinite;
+}
+
+@keyframes bgMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* LAYOUT WRAPPER */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    backdrop-filter: blur(8px);
+}
+
+/* SIDEBAR – DARK MODERN */
+.sidebar {
+    width: 250px;
+    background: radial-gradient(circle at top, #1f2937 0, #020617 60%);
+    color: #e5e7eb;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 20%, #fde68a, #f97316);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text .brand {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo-text .brand-sub {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-item {
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #e5e7eb;
+    font-size: 15px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(2px);
+}
+
+.menu-item.active {
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    color: #022c22;
+}
+
+.logout-btn {
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 77, 77, 0.2);
+    color: #ffcccc;
+    border: none;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 77, 77, 0.35);
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 26px 32px;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.pill {
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.45);
+    color: #e5e7eb;
+    font-size: 13px;
+    border-radius: 999px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.card {
+    padding: 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.17);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.card-label {
+    font-size: 13px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.card-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #065f46;
+    margin-top: 6px;
+}
+
+.card-note {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 6px;
+}
+
+/* QUICK ACTIONS */
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.quick-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ecfdf5;
+    box-shadow: 0 12px 25px rgba(22,163,74,0.45);
+}
+
+.btn.outline {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #0f172a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

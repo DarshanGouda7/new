@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಲಾಗಿನ್ – AgriShare</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #95d5b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      animation: fadeInBg 1.4s ease-in-out;
+    }
+
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .login-bg-pattern::before,
+    .login-bg-pattern::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: float 8s infinite ease-in-out;
+      z-index: -1;
+    }
+
+    .login-bg-pattern::before { top: -80px; left: -80px; }
+    .login-bg-pattern::after { bottom: -80px; right: -80px; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+    }
+
+    .login-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      padding: 40px 35px;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeCard 1.2s ease;
+    }
+
+    @keyframes fadeCard {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      font-size: 60px;
+      margin-bottom: 10px;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #1b4332;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #2d6a4f;
+      margin-bottom: 25px;
+    }
+
+    .form-group { text-align: left; margin-bottom: 18px; }
+    .form-group label { font-size: 14px; font-weight: 600; color: #2d6a4f; }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #a3c4bc;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #2d6a4f;
+      box-shadow: 0 0 8px rgba(45, 106, 79, 0.3);
+      outline: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      animation: fadeButton 1.6s ease;
+    }
+
+    @keyframes fadeButton {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-login:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .register-text { margin-top: 18px; font-size: 14px; }
+    .register-text a { color: #1b4332; font-weight: 600; text-decoration: none; }
+    .register-text a:hover { text-decoration: underline; }
+
+  
+
+    /* ---------- ANIMATED WAVE BACKGROUND ---------- */
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 180px;
+     /* background: url('https://i.imgur.com/4NJlWfz.png'); /* smooth white wave */ 
+      background-size: 50% 180px;
+      opacity: 0.55;
+      animation: waveMove 12s linear infinite;
+      z-index: -1;
+    }
+
+    .wave.wave2 {
+      bottom: 0;
+      animation-duration: 18s;
+      opacity: 0.35;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+</style>
+</head>
+
+<body>
+  <div class="login-bg-pattern"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <div class="login-logo">🚜</div>
+
+      <h1 class="title">AgriShare</h1>
+      <p class="subtitle">ನಿಮ್ಮ ಖಾತೆಗೆ ಪ್ರವೇಶಿಸಿ</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>ಇಮೇಲ್ *</label>
+          <input id="email" type="email" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label>ಪಾಸ್ವರ್ಡ್ *</label>
+          <input id="password" type="password" required placeholder="******" />
+        </div>
+
+        <button class="btn-login">ಲಾಗಿನ್ ಮಾಡಿ</button>
+      </form>
+
+      <p class="register-text">ಹೊಸ ಖಾತೆ ಬೇಕೇ? <a href="register.html">ನೋಂದಣಿ ಮಾಡಿ</a></p>
+
+    </div>
+  </div>
+
+  <div class="wave"></div>
+  <div class="wave wave2"></div>
+
+</body>
+</html>
+
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();  // stop page reload
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email || !password) {
+        alert("ದಯವಿಟ್ಟು ಎಲ್ಲ ಮಾಹಿತಿಯನ್ನು ನಮೂದಿಸಿ.");
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.message || "ಲಾಗಿನ್ ವಿಫಲವಾಗಿದೆ.");
+            return;
+        }
+
+        // Save details
+        localStorage.setItem("token", data.token.replace("Bearer ", ""));
+        localStorage.setItem("name", data.user.name);
+        localStorage.setItem("phone", data.user.phone);
+        localStorage.setItem("email", data.user.email);
+        localStorage.setItem("role", data.user.role);
+
+        // Redirect
+        if (data.user.role === "Farmer") {
+            window.location.href = "dashboard_f.html";
+        } else {
+            window.location.href = "dashboard_o.html";
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Server error! ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+    }
+});
+</script>
+

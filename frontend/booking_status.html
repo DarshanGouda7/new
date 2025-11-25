@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ನನ್ನ ಬುಕ್ಕಿಂಗ್‌ಗಳು – AgriShare</title>
+
+    <link rel="stylesheet" href="css/booking_status.css" />
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-circle">🚜</div>
+            <div class="logo-text">
+                <div class="brand">AgriShare</div>
+                <div class="brand-sub">Farmer</div>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard_f.html" class="menu-item">🏠 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+            <a href="available_machines.html" class="menu-item">🚜 ಲಭ್ಯ ಯಂತ್ರಗಳು</a>
+            <a class="menu-item active">📅 ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+            <a href="profile.html" class="menu-item">👤 ಪ್ರೊಫೈಲ್</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">🚪 ಲಾಗ್‌ಔಟ್</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="top-bar">
+            <h1 class="title">📅 ನನ್ನ ಬುಕ್ಕಿಂಗ್‌ಗಳು</h1>
+            <p class="subtitle">ನೀವು ಮಾಡಿದ ಎಲ್ಲಾ ಬುಕ್ಕಿಂಗ್‌ಗಳ ವಿವರಗಳು.</p>
+        </header>
+
+        <section id="bookingList" class="booking-list">
+            ಲೋಡ್ ಆಗುತ್ತಿದೆ...
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ!");
+        window.location.href = "login.html";
+    }
+
+    // Logout
+    document.getElementById("logoutBtn").onclick = () => {
+        localStorage.clear();
+        window.location.href = "login.html";
+    };
+
+    // Load Booking List
+    async function loadBookings() {
+        try {
+            const res = await fetch("http://localhost:5000/api/bookings/my", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+
+            const bookings = await res.json();
+            const list = document.getElementById("bookingList");
+
+            if (bookings.length === 0) {
+                list.innerHTML = "<p>ಯಾವುದೇ ಬುಕ್ಕಿಂಗ್‌ ಮಾಡಿಲ್ಲ.</p>";
+                return;
+            }
+
+            list.innerHTML = "";
+
+            bookings.forEach(b => {
+                const m = b.machineId;
+
+                const div = document.createElement("div");
+                div.className = "booking-card";
+
+                div.innerHTML = `
+                    <div class="machine-type">🚜 ${m.type}</div>
+
+                    <div class="info-row"><b>ವಿವರಣೆ:</b> ${m.description}</div>
+                    <div class="info-row"><b>ದರ:</b> ₹${m.price} / ದಿನ</div>
+
+                    <div class="divider"></div>
+
+                    <div class="info-row"><b>ಮಾಲೀಕ:</b> ${m.ownerName}</div>
+                    <div class="info-row"><b>ಮೊಬೈಲ್:</b> ${m.ownerPhone}</div>
+
+                    <div class="divider"></div>
+
+                    <div class="info-row"><b>ಬುಕ್ಕಿಂಗ್ ದಿನಾಂಕ:</b> ${b.date}</div>
+                    <div class="info-row"><b>ಸ್ಥಿತಿ:</b> <span class="status">${b.status}</span></div>
+                `;
+
+                list.appendChild(div);
+            });
+
+        } catch (err) {
+            console.error(err);
+            document.getElementById("bookingList").innerHTML =
+                "<p>ಬುಕ್ಕಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಮಸ್ಯೆ.</p>";
+        }
+    }
+
+    loadBookings();
+</script>
+
+</body>
+</html>

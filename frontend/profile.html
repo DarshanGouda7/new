@@ -1,0 +1,274 @@
+<!-- <!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಪ್ರೊಫೈಲ್ – AgriShare</title>
+
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #a5d8ff);
+            font-family: system-ui, sans-serif;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: rgba(27, 67, 50, 0.9);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            padding: 12px;
+            color: white;
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1b4332;
+            margin-bottom: 20px;
+        }
+
+        .profile-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 16px;
+            width: 450px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .field {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            background: #d62828;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-btn:hover {
+            background: #b81c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar" id="menu"></div>
+
+    <div class="main">
+        <div class="title">👤 ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿ</div>
+
+        <div class="profile-box">
+            <div class="field"><span class="label">ಹೆಸರು:</span> <span id="pname"></span></div>
+            <div class="field"><span class="label">ಇಮೇಲ್:</span> <span id="pemail"></span></div>
+            <div class="field"><span class="label">ಫೋನ್:</span> <span id="pphone"></span></div>
+            <div class="field"><span class="label">ಪಾತ್ರ:</span> <span id="prole"></span></div>
+
+            <button class="logout-btn" onclick="logout()">🚪 ಲಾಗ್ ಔಟ್ ಮಾಡಿ</button>
+        </div>
+    </div>
+
+    <script>
+        const role = localStorage.getItem("role");
+        const name = localStorage.getItem("name");
+        const token = localStorage.getItem("token");
+        const email = localStorage.getItem("email") || "—";
+        const phone = localStorage.getItem("phone") || "—";
+
+        if (!token) {
+            alert("ದಯವಿಟ್ಟು ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ!");
+            window.location.href = "login.html";
+        }
+
+        // fill profile data
+        document.getElementById("pname").innerText = name;
+        document.getElementById("prole").innerText = role === "Owner" ? "ಯಂತ್ರ ಮಾಲೀಕ" : "ರೈತ";
+        document.getElementById("pemail").innerText = email;
+        document.getElementById("pphone").innerText = phone;
+
+        // dynamic sidebar based on role
+        let menuHTML = "";
+
+        if (role === "Owner") {
+            menuHTML = `
+                <a href="dashboard_o.html" class="menu-item">🏡 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+                <a href="machines.html" class="menu-item">➕ ಯಂತ್ರ ಸೇರಿಸಿ</a>
+                <a href="status.html" class="menu-item">📦 ನನ್ನ ಯಂತ್ರಗಳು</a>
+                <a href="owner_bookings.html" class="menu-item">📅 ಯಾರು ಬುಕ್ ಮಾಡಿದ್ದಾರೆ</a>
+                <a class="menu-item active">👤 ಪ್ರೊಫೈಲ್</a>
+                <a href="login.html" class="menu-item">🚪 ಲಾಗೌಟ್</a>
+            `;
+        } else {
+            menuHTML = `
+                <a href="dashboard_f.html" class="menu-item">🏡 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+                <a href="available_machines.html" class="menu-item">🚜 ಲಭ್ಯವಿರುವ ಯಂತ್ರಗಳು</a>
+                <a href="booking_status.html" class="menu-item">📅 ನನ್ನ ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+                <a class="menu-item active">👤 ಪ್ರೊಫೈಲ್</a>
+                <a href="login.html" class="menu-item">🚪 ಲಾಗೌಟ್</a>
+            `;
+        }
+
+        document.getElementById("menu").innerHTML = menuHTML;
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಪ್ರೊಫೈಲ್ – AgriShare</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="menu"></aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="top-bar">
+            <h1 class="title">👤 ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿ</h1>
+            <p class="subtitle">ನಿಮ್ಮ ಖಾತೆಯ ವಿವರಗಳು ಮತ್ತು ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ.</p>
+        </header>
+
+        <section class="profile-card">
+
+            <div class="profile-row">
+                <span class="label">ಹೆಸರು:</span>
+                <span id="pname"></span>
+            </div>
+
+            <div class="profile-row">
+                <span class="label">ಇಮೇಲ್:</span>
+                <span id="pemail"></span>
+            </div>
+
+            <div class="profile-row">
+                <span class="label">ಫೋನ್:</span>
+                <span id="pphone"></span>
+            </div>
+
+            <div class="profile-row">
+                <span class="label">ಪಾತ್ರ:</span>
+                <span id="prole"></span>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">🚪 ಲಾಗ್ ಔಟ್ ಮಾಡಿ</button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const role = localStorage.getItem("role");
+    const name = localStorage.getItem("name");
+    const token = localStorage.getItem("token");
+    const email = localStorage.getItem("email") || "—";
+    const phone = localStorage.getItem("phone") || "—";
+
+    if (!token) {
+        alert("ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ!");
+        window.location.href = "login.html";
+    }
+
+    // Fill profile details
+    document.getElementById("pname").innerText = name;
+    document.getElementById("pemail").innerText = email;
+    document.getElementById("pphone").innerText = phone;
+    document.getElementById("prole").innerText =
+        role === "Owner" ? "ಯಂತ್ರ ಮಾಲೀಕ" : "ರೈತ";
+
+    // Sidebar (dynamic based on role)
+    let menuHTML = "";
+
+    if (role === "Owner") {
+        menuHTML = `
+            <div class="sidebar-header">
+                <div class="logo-circle">🚜</div>
+                <div>
+                    <div class="brand">AgriShare</div>
+                    <div class="brand-sub">Owner</div>
+                </div>
+            </div>
+
+            <a href="dashboard_o.html" class="menu-item">🏡 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+            <a href="machines.html" class="menu-item">➕ ಯಂತ್ರ ಸೇರಿಸಿ</a>
+            <a href="status.html" class="menu-item">📦 ನನ್ನ ಯಂತ್ರಗಳು</a>
+            <a href="owner_bookings.html" class="menu-item">📅 ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+            <a class="menu-item active">👤 ಪ್ರೊಫೈಲ್</a>
+            <button class="logout-btn-mini" onclick="logout()">🚪 ಲಾಗ್‌ಔಟ್</button>
+        `;
+    } else {
+        menuHTML = `
+            <div class="sidebar-header">
+                <div class="logo-circle">🚜</div>
+                <div>
+                    <div class="brand">AgriShare</div>
+                    <div class="brand-sub">Farmer</div>
+                </div>
+            </div>
+
+            <a href="dashboard_f.html" class="menu-item">🏡 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+            <a href="available_machines.html" class="menu-item">🚜 ಲಭ್ಯವಿರುವ ಯಂತ್ರಗಳು</a>
+            <a href="booking_status.html" class="menu-item">📅 ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+            <a class="menu-item active">👤 ಪ್ರೊಫೈಲ್</a>
+            <button class="logout-btn-mini" onclick="logout()">🚪 ಲಾಗ್‌ಔಟ್</button>
+        `;
+    }
+
+    document.getElementById("menu").innerHTML = menuHTML;
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

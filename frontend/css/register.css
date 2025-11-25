@@ -1,0 +1,147 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans Kannada", sans-serif;
+}
+
+/* BEAUTIFUL ANIMATED GRADIENT WAVES BACKGROUND */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #84d8ff, #c0ffef, #ffd2e8);
+    background-size: 300% 300%;
+    animation: gradientSlide 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientSlide {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CENTER CONTAINER */
+.register-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* REGISTRATION CARD */
+.register-card {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px 34px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
+    animation: fadeUp 1s ease;
+    text-align: center;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ICON */
+.register-logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+/* TITLES */
+.title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #142b33;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #4c5f66;
+    margin-bottom: 28px;
+}
+
+/* FORM GROUP */
+.form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    color: #1f3a43;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid #c9d3da;
+    background: #f9fafb;
+    transition: 0.2s ease;
+}
+
+/* ON FOCUS */
+.form-group input:focus,
+.form-group select:focus {
+    background: #fff;
+    border-color: #4f9c6e;
+    box-shadow: 0 0 0 3px rgba(79, 156, 110, 0.28);
+    outline: none;
+}
+
+/* BUTTON */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    background: #2d6a4f;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-top: 10px;
+}
+
+.btn-register:hover {
+    background: #245b43;
+    transform: translateY(-2px);
+}
+
+/* FOOTER TEXT */
+.login-text {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #3d4a50;
+}
+
+.login-text a {
+    color: #1e7b55;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .register-card {
+        padding: 28px 24px;
+    }
+}

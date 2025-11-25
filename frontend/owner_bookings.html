@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಯಾರು ಬುಕ್ ಮಾಡಿದ್ದಾರೆ – AgriShare</title>
+
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7, #a5d8ff);
+            font-family: system-ui, sans-serif;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: rgba(27, 67, 50, 0.9);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            padding: 12px;
+            color: white;
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1b4332;
+            margin-bottom: 20px;
+        }
+
+        .booking-card {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .label {
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .value {
+            color: #2d6a4f;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(0,0,0,0.15);
+            margin: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="dashboard_o.html" class="menu-item">🏡 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</a>
+        <a href="machines.html" class="menu-item">➕ ಯಂತ್ರ ಸೇರಿಸಿ</a>
+        <a href="status.html" class="menu-item">📦 ನನ್ನ ಯಂತ್ರಗಳು</a>
+        <a class="menu-item active">📅 ಯಾರು ಬುಕ್ ಮಾಡಿದ್ದಾರೆ</a>
+        <a href="profile.html" class="menu-item">👤 ಪ್ರೊಫೈಲ್</a>
+        <a href="login.html" class="menu-item">🚪 ಲಾಗೌಟ್</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="page-title">📅 ನನ್ನ ಯಂತ್ರಗಳನ್ನು ಯಾರು ಬುಕ್ ಮಾಡಿದ್ದಾರೆ</div>
+
+        <div id="bookingList">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("ದಯವಿಟ್ಟು ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ!");
+            window.location.href = "login.html";
+        }
+
+        async function loadOwnerBookings() {
+            try {
+                const res = await fetch("http://localhost:5000/api/bookings/owner", {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+
+                const bookings = await res.json();
+                const list = document.getElementById("bookingList");
+
+                if (bookings.length === 0) {
+                    list.innerHTML = "<p>ಯಾವ ರೈತರೂ ನಿಮ್ಮ ಯಂತ್ರ ಬುಕ್ ಮಾಡಿಲ್ಲ.</p>";
+                    return;
+                }
+
+                list.innerHTML = "";
+
+                bookings.forEach(b => {
+                    const m = b.machineId;
+                    const f = b.farmerId;
+
+                    const div = document.createElement("div");
+                    div.className = "booking-card";
+
+                    div.innerHTML = `
+                        <div><span class="label">ಯಂತ್ರ:</span> <span class="value">${m.type}</span></div>
+                        <div><span class="label">ವಿವರಣೆ:</span> <span class="value">${m.description}</span></div>
+                        <div><span class="label">ರೇಂಟ್ ದರ:</span> <span class="value">₹${m.price} / ದಿನ</span></div>
+                        <div><span class="label">ಲಭ್ಯತೆ:</span> <span class="value">${m.availability}</span></div>
+
+                        <div class="divider"></div>
+
+                        <div><span class="label">ರೈತರ ಹೆಸರು:</span> <span class="value">${f.name}</span></div>
+                        <div><span class="label">ರೈತರ ಫೋನ್:</span> <span class="value">${f.phone}</span></div>
+
+                        <div class="divider"></div>
+
+                        <div><span class="label">ಬುಕ್ಕಿಂಗ್ ದಿನಾಂಕ:</span> <span class="value">${b.date}</span></div>
+                        <div><span class="label">ಸ್ಥಿತಿ:</span> <span class="value">${b.status}</span></div>
+                    `;
+
+                    list.appendChild(div);
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById("bookingList").innerHTML =
+                    "<p>ಬುಕ್ಕಿಂಗ್ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಮಸ್ಯೆ.</p>";
+            }
+        }
+
+        loadOwnerBookings();
+    </script>
+
+</body>
+</html>

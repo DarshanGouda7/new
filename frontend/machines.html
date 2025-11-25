@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಹೊಸ ಯಂತ್ರ ಸೇರಿಸಿ – AgriShare</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9, #d0f0c0, #b7e4c7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .dashboard-wrapper {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+      padding: 25px;
+      position: relative;
+      animation: fadeSlide 0.9s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      background: #2d6a4f;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 32px;
+      margin-right: 12px;
+    }
+
+    .brand { font-size: 22px; font-weight: 700; color: #1b4332; }
+    .brand-sub { font-size: 14px; color: #2d6a4f; }
+
+    .menu { margin-top: 20px; }
+
+    .menu-item {
+      display: block;
+      padding: 12px 15px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: white;
+      color: #1b4332;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .menu-item:hover, .menu-item.active {
+      background: #2d6a4f;
+      color: white;
+      transform: translateX(6px);
+    }
+
+    .logout-btn {
+      margin-top: 30px;
+      padding: 12px;
+      width: 100%;
+      background: #d00000;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .logout-btn:hover { background: #9b0000; }
+
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #1b4332;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #2d6a4f;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      padding: 35px;
+      border-radius: 20px;
+      max-width: 600px;
+      animation: popUp 0.8s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label { font-size: 15px; font-weight: 600; color: #1b4332; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #b5cbbb;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2d6a4f;
+      box-shadow: 0 0 8px rgba(45,106,79,0.3);
+      outline: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+  
+
+    
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== Floating Agriculture Icons ===== */
+    .agri-float {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .agri-float img {
+      position: absolute;
+      width: 60px;
+      opacity: 0.22;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .f1 { left: 12%; animation-duration: 16s; }
+    .f2 { left: 40%; animation-duration: 20s; }
+    .f3 { left: 70%; animation-duration: 18s; }
+    .f4 { left: 85%; animation-duration: 22s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(120%); opacity: 0; }
+      10% { opacity: 0.25; }
+      50% { opacity: 0.35; }
+      100% { transform: translateY(-20%); opacity: 0; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-circle">🚜</div>
+      <div class="logo-text">
+        <div class="brand">AgriShare</div>
+        <div class="brand-sub">Owner</div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a class="menu-item active">➕ ಹೊಸ ಯಂತ್ರ</a>
+      <a href="status.html" class="menu-item">📋 ನನ್ನ ಯಂತ್ರಗಳು</a>
+      <a href="owner_bookings.html" class="menu-item">📅 ಬುಕ್ಕಿಂಗ್‌ಗಳು</a>
+      <a href="profile.html" class="menu-item">👤 ಪ್ರೊಫೈಲ್</a>
+    </nav>
+
+    <button id="logoutBtn" class="logout-btn">🚪 ಲಾಗ್‌ಔಟ್</button>
+  </aside>
+
+
+  <main class="main">
+      <h1 class="title">➕ ಹೊಸ ಯಂತ್ರ ಸೇರಿಸಿ</h1>
+      <p class="subtitle">ನಿಮ್ಮ ಟ್ರ್ಯಾಕ್ಟರ್ ಅಥವಾ ಬೇರೆ ಯಂತ್ರಗಳನ್ನು ರೈತರಿಗೆ ಬಾಡಿಗೆಗೆ ನೀಡಲು ಇಲ್ಲಿ ಸೇರಿಸಿ.</p>
+
+      <form id="machineForm" class="card">
+        <div class="form-group">
+          <label>ಯಂತ್ರದ ಪ್ರಕಾರ *</label>
+          <select id="type" required>
+            <option value="">ಯಂತ್ರ ಆಯ್ಕೆಮಾಡಿ</option>
+            <option value="Tractor">🚜 ಟ್ರ್ಯಾಕ್ಟರ್</option>
+            <option value="Plough">🛠️ ಪ್ಲೌ</option>
+            <option value="Harvester">🌾 ಹಾರ್ವೆಸ್ಟರ್</option>
+            <option value="Seeder">🌱 ಸೀಡರ್</option>
+            <option value="Sprayer">💧 ಸ್ಪ್ರೇಯರ್</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ರೇಂಟ್ ದರ (₹ / ದಿನ) *</label>
+          <input type="number" id="price" required placeholder="ಉದಾ: 1200" />
+        </div>
+
+        <div class="form-group">
+          <label>ವಿವರಣೆ *</label>
+          <textarea id="description" required placeholder="ಯಂತ್ರದ ವಿವರವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>ಲಭ್ಯತೆ *</label>
+          <select id="availability" required>
+            <option value="">ಸ್ಥಿತಿ ಆಯ್ಕೆಮಾಡಿ</option>
+            <option value="Available">ಲಭ್ಯವಿದೆ</option>
+            <option value="Not Available">ಲಭ್ಯವಿಲ್ಲ</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ಮಾಲೀಕರ ಹೆಸರು</label>
+          <input id="ownerName" type="text" disabled />
+        </div>
+
+        <div class="form-group">
+          <label>ಮಾಲೀಕರ ಫೋನ್ ಸಂಖ್ಯೆ</label>
+          <input id="ownerPhone" type="text" disabled />
+        </div>
+
+        <button class="btn-submit">✔ ಯಂತ್ರ ಉಳಿಸಿ</button>
+      </form>
+
+  </main>
+
+</div>
+
+  <div class="agri-float">
+    <img src="https://img.icons8.com/emoji/96/tractor-emoji.png" class="f1">
+    <img src="https://img.icons8.com/color/96/wheat.png" class="f2">
+    <img src="https://img.icons8.com/color/96/corn.png" class="f3">
+    <img src="https://img.icons8.com/color/96/farmer-male.png" class="f4">
+  </div>
+ 
+
+</body>
+</html>
+
+
+<script>
+// owner details auto-fill
+document.getElementById("ownerName").value = localStorage.getItem("name");
+document.getElementById("ownerPhone").value = localStorage.getItem("phone");
+
+// logout button
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.clear();        // remove all saved user data
+    window.location.href = "login.html"; // redirect to login page
+});
+</script>
